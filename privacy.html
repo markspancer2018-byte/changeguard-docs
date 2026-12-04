@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy &amp; Data Security — ChangeGuard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-144.png" alt="ChangeGuard logo" />
+          <span>ChangeGuard</span>
+        </a>
+        <nav class="nav">
+          <a href="index.html">Overview</a>
+          <a href="docs.html">Documentation</a>
+          <a class="active" href="privacy.html">Privacy &amp; Security</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="doc-article">
+        <h1>Privacy Policy &amp; Zero-Egress Data Processing Statement</h1>
+        <p><strong>Effective Date:</strong> December 4, 2026</p>
+
+        <div class="notice">
+          <strong>Runs on Atlassian Guarantee:</strong> ChangeGuard executes exclusively inside
+          Atlassian Forge serverless infrastructure (<code>nodejs22.x</code>) and stores data only in
+          Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>). Zero customer data ever
+          leaves Atlassian's cloud boundary.
+        </div>
+
+        <h2>1. Zero External Data Egress &amp; Subprocessors</h2>
+        <p>
+          ChangeGuard operates no external web servers, third-party databases, analytics trackers,
+          or external API integrations. Its <code>manifest.yml</code> declares zero
+          <code>permissions.external</code> domains. All compute, storage, and data residency inherit
+          Atlassian's native cloud security controls (SOC 2 Type II and ISO/IEC 27001).
+        </p>
+
+        <h2>2. Data Accessed &amp; Stored</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th>Purpose</th>
+              <th>Stored in Forge KVS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>read:jira-work</code></td>
+              <td>Evaluate issue creator, assignee, status, labels, fixVersions, summary, and description hash for SoD checks.</td>
+              <td>SHA-256 content hashes, approval records, and audit ledger events.</td>
+            </tr>
+            <tr>
+              <td><code>read:jira-user</code></td>
+              <td>Resolve human-readable display names for audit trails and Evidence Pack reports.</td>
+              <td>Approver/actor accountId and displayName inside audit entries.</td>
+            </tr>
+            <tr>
+              <td><code>storage:app</code></td>
+              <td>Persist SoD policies, issue compliance state, and SHA-256 hash-chained ledger.</td>
+              <td>All app configuration and audit ledger entries inside tenant-isolated Forge storage.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. Data Residency &amp; GDPR Compliance</h2>
+        <p>
+          Because ChangeGuard stores all records inside Atlassian Forge storage, data residency
+          aligns directly with your Jira Cloud tenant configuration. We do not sell, transfer, or
+          share customer data with third parties.
+        </p>
+
+        <h2>4. Data Retention &amp; Deletion</h2>
+        <p>
+          Audit ledger entries and policies remain available in your Jira tenant while ChangeGuard
+          is installed so your team maintains continuous compliance history. Uninstalling the app
+          revokes access immediately, and Forge tenant storage is purged according to Atlassian's
+          Forge storage lifecycle policies. Customers may also request verification or assistance
+          at any time.
+        </p>
+
+        <h2>5. Security &amp; Privacy Contact</h2>
+        <p>
+          For privacy inquiries, GDPR requests, or security questions, contact us at:
+          <a href="mailto:markspancer2018@gmail.com">markspancer2018@gmail.com</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>ChangeGuard for Jira Cloud — Built 100% on Atlassian Forge.</span>
+        <span>
+          <a href="index.html">Overview</a> · <a href="eula.html">EULA</a> ·
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

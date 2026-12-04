@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation — ChangeGuard for Jira Cloud</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-144.png" alt="ChangeGuard logo" />
+          <span>ChangeGuard</span>
+        </a>
+        <nav class="nav">
+          <a href="index.html">Overview</a>
+          <a class="active" href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy &amp; Security</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="doc-article">
+        <h1>ChangeGuard Administrator &amp; User Guide</h1>
+        <p>
+          Set up Segregation of Duties (SoD) enforcement and tamper-evident audit logging in Jira
+          Cloud in under 5 minutes.
+        </p>
+
+        <h2>1. Install &amp; Open ChangeGuard</h2>
+        <ol>
+          <li>Install <strong>ChangeGuard — SoD &amp; Audit Evidence Pack</strong> from the Atlassian Marketplace.</li>
+          <li>
+            Open <strong>Jira Settings (⚙) → Marketplace apps → ChangeGuard Audit &amp; SoD</strong>
+            (or open <strong>ChangeGuard Compliance</strong> inside any project sidebar).
+          </li>
+        </ol>
+
+        <h2>2. Attach the Workflow Gatekeeper (2 Minutes)</h2>
+        <ol>
+          <li>Go to <strong>Jira Settings → Issues → Workflows</strong> (or Project Settings → Workflows) and click <strong>Edit</strong>.</li>
+          <li>Select the release transition into a protected status (for example, <code>In Review → Done</code> or <code>Ready → Released</code>).</li>
+          <li>Open the <strong>Validators</strong> tab and click <strong>Add validator</strong>.</li>
+          <li>Select <strong>ChangeGuard Segregation of Duties Gate</strong>, click <strong>Add</strong>, and publish the workflow draft.</li>
+        </ol>
+
+        <h2>3. Configure SoD Policies</h2>
+        <p>Under the <strong>SoD Policies</strong> tab, administrators can configure global or per-project rules:</p>
+        <ul>
+          <li><strong>Creator vs. Approver Segregation:</strong> Blocks the issue author from approving their own change.</li>
+          <li><strong>Assignee vs. Approver Segregation:</strong> Blocks the assigned engineer from self-approving.</li>
+          <li><strong>Post-Approval Tamper Protection:</strong> Computes a SHA-256 fingerprint of summary, description, fixVersions, and labels upon approval and invalidates approval if any field changes afterward.</li>
+          <li><strong>Monitored Release Statuses:</strong> Comma-separated statuses enforced by the gate (default: <code>Done, Released, Deployed, Closed</code>).</li>
+          <li><strong>Emergency Hotfix Label:</strong> Default <code>emergency-hotfix</code>. Allows urgent incident fixes to pass while logging a mandatory post-hoc sign-off requirement.</li>
+        </ul>
+
+        <h2>4. Approving Changes &amp; Handling Hotfixes</h2>
+        <p>
+          Inside any Jira issue, open the <strong>ChangeGuard SoD &amp; Audit</strong> panel:
+        </p>
+        <ul>
+          <li>Independent reviewers click <strong>Approve Change (SoD Verified)</strong>. Authors and assignees see an explicit SoD block notice.</li>
+          <li>If an emergency hotfix bypassed the gate, an independent reviewer/manager clicks <strong>Sign Off Emergency Hotfix</strong> after deployment.</li>
+        </ul>
+
+        <h2>5. Generating Audit Evidence Packs &amp; Verifying SHA-256 Chain</h2>
+        <p>
+          In <strong>Evidence Pack &amp; Ledger</strong>, filter by Project, Fix Version, or Date
+          Range and click <strong>Generate Evidence Pack</strong>. Export:
+        </p>
+        <ul>
+          <li><strong>Audit Report (HTML / Print PDF):</strong> Self-contained executive report with SOC 2 CC8.1, ISO 27001 A.8.32, EU DORA Art. 9(4), and SOX ITGC mappings.</li>
+          <li><strong>Ledger CSV:</strong> Formula-safe CSV export of all sequence-numbered events.</li>
+          <li><strong>Verifiable JSON Manifest:</strong> Machine-readable pack with <code>packFingerprintSha256</code> and full hash chain (<code>prevHash → entryHash</code>).</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>ChangeGuard for Jira Cloud — Built 100% on Atlassian Forge.</span>
+        <span>
+          <a href="privacy.html">Privacy Policy</a> · <a href="eula.html">EULA</a> ·
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
