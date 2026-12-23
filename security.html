@@ -46,10 +46,13 @@
             third-party analytics, or off-platform storage.
           </li>
           <li>
-            <strong>Access Control &amp; Least Privilege:</strong> Jira REST API calls execute via
-            <code>api.asUser()</code> (never <code>asApp()</code>), strictly enforcing the signed-in
-            user's permissions. Only the minimum required scopes are declared:
-            <code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code>.
+            <strong>Access Control &amp; Least Privilege:</strong> All interactive UI calls to Jira
+            REST APIs execute via <code>api.asUser()</code>, strictly enforcing the signed-in
+            user's permissions. Background Jira workflow validators and issue triggers perform
+            read-only issue lookups via <code>api.asApp()</code> as required by Atlassian Forge
+            when no interactive user session is present. Only the minimum required scopes are
+            declared: <code>read:jira-work</code>, <code>read:jira-user</code>, and
+            <code>storage:app</code>.
           </li>
           <li>
             <strong>Data Protection &amp; Tenant Isolation:</strong> SoD policies, approval
