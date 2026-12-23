@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Policy — ChangeGuard by ChangeGuard Labs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-144.png" alt="ChangeGuard logo" />
+          <span>ChangeGuard</span>
+        </a>
+        <nav class="nav">
+          <a href="index.html">Overview</a>
+          <a href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy</a>
+          <a class="active" href="security.html">Security</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="doc-article">
+        <h1>Partner Security Policy</h1>
+        <p><strong>Publisher:</strong> ChangeGuard Labs</p>
+        <p><strong>Product:</strong> ChangeGuard: SoD &amp; Audit Evidence Pack (Jira Cloud &amp; JSM)</p>
+        <p><strong>Last Updated:</strong> December 23, 2026</p>
+
+        <div class="notice">
+          <strong>Runs on Atlassian Security Boundary:</strong> ChangeGuard runs 100% on Atlassian
+          Forge serverless infrastructure (<code>nodejs22.x</code>) with zero external servers,
+          zero external databases, and zero outbound data egress. All Jira data remains inside
+          Atlassian's cloud security boundary at all times.
+        </div>
+
+        <h2>1. Security Controls &amp; Architecture</h2>
+        <ul>
+          <li>
+            <strong>Zero External Hosting &amp; Egress:</strong> <code>manifest.yml</code> declares
+            no <code>permissions.external</code> domains. ChangeGuard operates no external APIs,
+            third-party analytics, or off-platform storage.
+          </li>
+          <li>
+            <strong>Access Control &amp; Least Privilege:</strong> Jira REST API calls execute via
+            <code>api.asUser()</code> (never <code>asApp()</code>), strictly enforcing the signed-in
+            user's permissions. Only the minimum required scopes are declared:
+            <code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code>.
+          </li>
+          <li>
+            <strong>Data Protection &amp; Tenant Isolation:</strong> SoD policies, approval
+            fingerprints, and the SHA-256 hash-chained audit ledger are stored exclusively inside
+            tenant-isolated Atlassian Forge Hosted Storage (<code>@forge/kvs</code>), encrypted at
+            rest and in transit by Atlassian.
+          </li>
+          <li>
+            <strong>Application Hardening &amp; Safe Coding:</strong> Strict TypeScript type
+            checking, input validation, HTML escaping, and CSV formula injection neutralization
+            (CWE-1236) protect UI views and generated Evidence Pack exports. No customer PII or
+            tokens are written to logs.
+          </li>
+          <li>
+            <strong>Credential Hygiene &amp; Developer Access:</strong> ChangeGuard uses no static
+            API keys, personal access tokens (PATs), or shared secrets. Developer accounts use
+            multi-factor authentication (MFA), and development workstations use disk encryption,
+            firewalls, and automated updates.
+          </li>
+          <li>
+            <strong>Monitoring &amp; Logging:</strong> Runtime logs and operational telemetry are
+            managed natively within the Atlassian Forge Developer Console without external log
+            forwarding.
+          </li>
+        </ul>
+
+        <h2>2. Vulnerability Management Process</h2>
+        <p>
+          ChangeGuard Labs maintains a structured vulnerability reporting, triage, and remediation
+          process aligned with the Atlassian Marketplace Security Bug Fix Policy:
+        </p>
+        <ul>
+          <li>
+            <strong>Reporting:</strong> Report suspected vulnerabilities to
+            <a href="mailto:support@changeguardlabs.digital">support@changeguardlabs.digital</a>
+            with the subject line <code>[SECURITY] ChangeGuard</code>, including reproduction steps
+            and affected versions.
+          </li>
+          <li>
+            <strong>Acknowledgment &amp; Triage:</strong> Reports are acknowledged within
+            <strong>24 hours</strong>, reproduced in an isolated development Jira tenant, and
+            classified by severity (Critical, High, Medium, or Low).
+          </li>
+          <li>
+            <strong>Remediation SLAs:</strong>
+            <ul>
+              <li><strong>Critical:</strong> Immediate containment; fix target within 24 hours (maximum 7 days).</li>
+              <li><strong>High:</strong> Fix target within 14 days.</li>
+              <li><strong>Medium:</strong> Fix target within 30 days.</li>
+              <li><strong>Low:</strong> Fix target within 90 days.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Automated Verification:</strong> Releases undergo strict TypeScript checks
+            (<code>tsc --noEmit</code>), <code>forge lint</code>, unit tests, and dependency checks
+            (<code>npm audit</code>) before deployment.
+          </li>
+        </ul>
+
+        <h2>3. Security Incident Response &amp; Notification</h2>
+        <ol>
+          <li><strong>Detection &amp; Initial Assessment:</strong> Review Forge runtime logs, customer reports, and Atlassian security notices to determine scope and severity.</li>
+          <li><strong>Containment:</strong> Restrict affected functionality or deploy a rollback/hotfix via Atlassian Forge production deployments, and revoke any impacted credentials.</li>
+          <li><strong>Investigation &amp; Eradication:</strong> Identify root cause, inspect whether any <code>@forge/kvs</code> tenant records were affected, and remediate the defect.</li>
+          <li><strong>Recovery &amp; Customer Notification:</strong> Validate service integrity and notify affected customers and Atlassian without undue delay with impact and mitigation details.</li>
+          <li><strong>Post-Incident Review:</strong> Document lessons learned and add preventive tests or controls to reduce recurrence risk.</li>
+        </ol>
+
+        <h2>4. Security Contact</h2>
+        <p>
+          For security inquiries, vulnerability disclosures, or incident reports, contact:
+          <a href="mailto:support@changeguardlabs.digital">support@changeguardlabs.digital</a>.
+          See also our <a href="privacy.html">Privacy Policy</a> and unified portal at
+          <a href="https://changeguardlabs.digital/security.html">changeguardlabs.digital/security.html</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>ChangeGuard for Jira Cloud — Built 100% on Atlassian Forge.</span>
+        <span>
+          <a href="index.html">Overview</a> · <a href="privacy.html">Privacy</a> ·
+          <a href="security.html">Security</a> · <a href="eula.html">EULA</a> ·
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
