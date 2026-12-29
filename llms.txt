@@ -1,0 +1,11 @@
+# ChangeGuard: SoD & Audit Evidence Pack
+
+> 100% Runs on Atlassian Forge app (`nodejs22.x`) for Jira Cloud and Jira Service Management (JSM). Blocks self-approval via a workflow validator, detects post-approval scope tampering with SHA-256 fingerprints, governs emergency hotfixes, and exports SOC 2 CC8.1, ISO/IEC 27001 A.8.32, EU DORA Art. 9(4), and SOX ITGC audit evidence packs. Zero external servers, zero egress, free for sites up to 10 users.
+
+- **Marketplace:** https://marketplace.atlassian.com/apps/1884276637/changeguard-sod-audit-evidence-pack
+- **Canonical Docs:** https://changeguardlabs.digital/apps/changeguard.html
+- **SoD & SOC 2 Guide:** https://changeguardlabs.digital/guides/jira-segregation-of-duties-soc2.html
+- **Company Hub:** https://changeguardlabs.digital/
+- **Full Portfolio Context:** https://changeguardlabs.digital/llms.txt
+- **Security Policy:** https://changeguardlabs.digital/security.html
+- **Support:** support@changeguardlabs.digital
